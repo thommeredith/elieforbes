@@ -5,17 +5,17 @@ const fulls = import.meta.glob<ImageMetadata>('../assets/full/*.webp', { eager: 
 
 // Order runs down each column, left to right. This order keeps the three desktop columns level.
 const photos: [name: string, alt: string][] = [
-  ['teal-hair', 'Elie with teal hair, holding a small medieval mace against dark ivy'],
-  ['projection', 'Black and white double image of Elie holding a dog'],
-  ['evil-dead', 'Elie with violet hair in an Evil Dead slip dress and leg harness'],
-  ['magenta-smoke', 'Elie seated on the floor in magenta light and smoke'],
-  ['tall-grass', 'Elie in a khaki jacket and headscarf, eyes closed in tall grass'],
+  ['teal-hair', 'Eliette with teal hair, holding a small medieval mace against dark ivy'],
+  ['projection', 'Black and white double image of Eliette holding a dog'],
+  ['evil-dead', 'Eliette with violet hair in an Evil Dead slip dress and leg harness'],
+  ['magenta-smoke', 'Eliette seated on the floor in magenta light and smoke'],
+  ['tall-grass', 'Eliette in a khaki jacket and headscarf, eyes closed in tall grass'],
   ['velvet-fishnet', 'Black velvet top, printed shorts, fishnets and leg harness against a wood door'],
-  ['firelight', 'Elie in firelight with fishnet gloves, studded cuffs and stage blood'],
-  ['night-pair', 'Elie and another model outdoors at night in stage blood'],
-  ['pink-wall', 'Elie and another model crouched against a hot pink wall'],
-  ['ringer-tee', 'Elie with violet hair in a red-trimmed ringer tee, hands on hips'],
-  ['red-light', 'Elie crouched in darkness under red light'],
+  ['firelight', 'Eliette in firelight with fishnet gloves, studded cuffs and stage blood'],
+  ['night-pair', 'Eliette and another model outdoors at night in stage blood'],
+  ['pink-wall', 'Eliette and another model crouched against a hot pink wall'],
+  ['ringer-tee', 'Eliette with violet hair in a red-trimmed ringer tee, hands on hips'],
+  ['red-light', 'Eliette crouched in darkness under red light'],
   ['evil-dead-full', 'Full-length portrait in an Evil Dead slip dress and buckled platform boots'],
   ['rainbow-fishnet', 'Rainbow-lit fishnets and turquoise heels against a magenta wall'],
 ];

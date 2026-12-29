@@ -1,6 +1,6 @@
 // Everything marked TK is a placeholder. Replace it here and the whole site updates.
 export const site = {
-  name: 'Elie Forbes',
+  name: 'Eliette Forbes',
   email: 'TK@example.com',
   instagram: { handle: '@TK', url: '' }, // add the full URL to turn the handle into a link
   representation: 'TK',
