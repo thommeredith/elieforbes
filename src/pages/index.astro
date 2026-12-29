@@ -1,0 +1,87 @@
+---
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/hanken-grotesk';
+import '../styles.css';
+import Gallery from '../components/Gallery.astro';
+import Ugc from '../components/Ugc.astro';
+import hero from '../assets/hero@2x.webp';
+import closing from '../assets/closing@2x.webp';
+import { bookingHref, site } from '../data/site';
+
+const description = `${site.name}, model and UGC creator. Portfolio, measurements and booking.`;
+const url = new URL('/', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href={hero.src} type="image/webp" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.jpg', url)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>{site.name}</h1>
+        <img
+          src={hero.src}
+          width={hero.width}
+          height={hero.height}
+          alt="Elie Forbes in profile, lit teal and red against a red curtain"
+          fetchpriority="high"
+        />
+        <a class="book" href={bookingHref}>Book</a>
+      </header>
+
+      <Gallery />
+      <Ugc />
+
+      <section class="contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p>
+            For bookings and availability, email<br />
+            <a href={bookingHref}>{site.email}</a>
+          </p>
+          <dl>
+            <div><dt>Representation</dt><dd>{site.representation}</dd></div>
+            <div><dt>Based in</dt><dd>{site.location}</dd></div>
+            <div>
+              <dt>Instagram</dt>
+              <dd>
+                {site.instagram.url ? <a href={site.instagram.url}>{site.instagram.handle}</a> : site.instagram.handle}
+              </dd>
+            </div>
+          </dl>
+          <h3>Measurements</h3>
+          <dl class="measurements">
+            {site.measurements.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </div>
+        <img
+          src={closing.src}
+          width={closing.width}
+          height={closing.height}
+          alt="Close portrait of Elie Forbes in warm orange light"
+          loading="lazy"
+          decoding="async"
+        />
+      </section>
+    </main>
+    <footer>© <span id="year">{new Date().getFullYear()}</span> {site.name}</footer>
+    <script>
+      // The built page keeps its build year; this updates it to the visitor's current year.
+      document.querySelector('#year')!.textContent = String(new Date().getFullYear());
+    </script>
+  </body>
+</html>

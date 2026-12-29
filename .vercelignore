@@ -1,0 +1,4 @@
+.provided
+node_modules
+dist
+.astro

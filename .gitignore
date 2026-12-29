@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.DS_Store
+.env*
+# original camera files; web versions are committed in src/assets and public/video
+.provided/
